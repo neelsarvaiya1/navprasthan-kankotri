@@ -423,98 +423,165 @@ body {
 }
 
 /* =========================================================
-   Authentic Real-Marble BAPS Mandir Sinhasan (સિંહાસન)
+   Clean Ivory-Gold Arch & Grounded 3D Velvet-Gold Aasan
    ========================================================= */
 .sinhasan-stage {
   position: relative;
   width: 100%;
-  max-width: 540px;
-  aspect-ratio: 9 / 10;
+  max-width: 500px;
   margin: 0 auto 24px;
+  padding: 28px 20px 20px;
+  background:
+    radial-gradient(circle at 50% 42%, #fffef9 0%, #fcf4e2 58%, #f2e1c0 100%);
   border: 2px solid var(--gold);
-  border-radius: 270px 270px 24px 24px;
+  border-radius: 250px 250px 24px 24px;
   box-shadow:
-    0 22px 54px rgba(43, 26, 18, 0.16),
-    0 6px 18px rgba(184, 132, 42, 0.18);
+    0 20px 50px rgba(43, 26, 18, 0.1),
+    inset 0 0 0 6px #fffaf0,
+    inset 0 0 0 7px rgba(184, 132, 42, 0.38);
   overflow: hidden;
-  background: #f5ebd8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.sinhasan-bg-img {
+.arch-filigree-svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.7;
+  z-index: 1;
 }
 
 .prabhamandal-halo {
   position: absolute;
   left: 50%;
-  top: 52%;
-  width: 52%;
+  top: 46%;
+  width: 72%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 128, 0.48) 0%, rgba(236, 199, 116, 0.14) 52%, transparent 74%);
+  background: radial-gradient(circle, rgba(255, 224, 138, 0.55) 0%, rgba(236, 199, 116, 0.16) 52%, transparent 74%);
   pointer-events: none;
-  animation: halo-breathe 3.8s ease-in-out infinite alternate;
-  z-index: 2;
+  animation: halo-breathe 4s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.murti-aasan-group {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
 }
 
 .ap-murti-img {
-  position: absolute;
-  left: 50%;
-  top: 55.5%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  width: 49%;
+  position: relative;
+  z-index: 4;
+  width: 84%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 10px 18px rgba(43, 26, 18, 0.24));
+  margin-bottom: -16.5%;
+  filter: drop-shadow(0 8px 14px rgba(43, 26, 18, 0.22));
 }
 
-.sinhasan-caption-pill {
+/* 3D Perspective Velvet & Carved Gold Aasan (Bajoth / Throne) */
+.aasan-platform {
+  position: relative;
+  width: 94%;
+  z-index: 2;
+}
+
+.aasan-velvet-top {
+  height: 28px;
+  margin: 0 6px;
+  background: linear-gradient(180deg, #982128 0%, #75141a 70%, #5c0e13 100%);
+  border-top: 2px solid #f0cb78;
+  border-left: 2px solid #d9ab4e;
+  border-right: 2px solid #d9ab4e;
+  border-radius: 6px 6px 0 0;
+  transform: perspective(360px) rotateX(24deg);
+  transform-origin: bottom center;
+  box-shadow:
+    inset 0 6px 14px rgba(0, 0, 0, 0.35),
+    0 -2px 10px rgba(184, 132, 42, 0.25);
+}
+
+.aasan-gold-front {
+  position: relative;
+  height: 18px;
+  background: linear-gradient(180deg, #f6d98a 0%, #d49d3b 48%, #a6711d 100%);
+  border: 1px solid #8a5b12;
+  border-radius: 4px 4px 6px 6px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 252, 232, 0.65),
+    0 6px 14px rgba(43, 26, 18, 0.22);
+}
+
+.aasan-gold-front::before {
+  content: "";
   position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  z-index: 5;
-  background: rgba(104, 18, 23, 0.9);
-  border: 1px solid #f7dc92;
-  border-radius: 9999px;
-  padding: 4px 18px;
-  white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  inset: 4px 14px;
+  border-top: 1px dashed rgba(104, 18, 23, 0.45);
+  border-bottom: 1px dashed rgba(104, 18, 23, 0.45);
 }
 
-.pedestal-title {
-  margin: 0;
-  font-size: clamp(0.86rem, 2.5vw, 1.02rem);
-  font-weight: 700;
-  color: #fff6dc;
-  letter-spacing: 0.02em;
+.aasan-legs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
 }
 
-/* Live Flickering Brass Diyas on the Marble Temple Steps */
+.aasan-leg {
+  width: 22px;
+  height: 10px;
+  background: linear-gradient(180deg, #b87e22 0%, #7c5010 100%);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 8px rgba(43, 26, 18, 0.28);
+}
+
+/* Live Flickering Brass Diyas flanking the Aasan */
 .sinhasan-diya {
   position: absolute;
-  bottom: 13.5%;
-  width: 9%;
-  min-width: 34px;
-  max-width: 48px;
+  bottom: 24px;
+  width: 40px;
   height: auto;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
 }
 
 .sinhasan-diya-left {
-  left: 17%;
+  left: -8px;
 }
 
 .sinhasan-diya-right {
-  right: 17%;
+  right: -8px;
+}
+
+.sinhasan-caption-pill {
+  position: relative;
+  z-index: 5;
+  margin-top: 14px;
+  background: rgba(104, 18, 23, 0.94);
+  border: 1px solid #f7dc92;
+  border-radius: 9999px;
+  padding: 5px 20px;
+  box-shadow: 0 6px 16px rgba(43, 26, 18, 0.16);
+}
+
+.pedestal-title {
+  margin: 0;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  color: #fff6dc;
+  letter-spacing: 0.02em;
 }
 
 @keyframes halo-breathe {
