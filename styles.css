@@ -1,18 +1,18 @@
 :root {
-  --bg-ivory: #faf3e4;
-  --bg-parchment: #f3e5cb;
+  --bg-ivory: #fbf4e6;
+  --bg-parchment: #f4e6cc;
   --bg-card: #fffaf1;
   --kumkum: #8b1e24;
-  --kumkum-deep: #681217;
-  --saffron: #c85a17;
+  --kumkum-deep: #5e0f14;
+  --sanctum-velvet: #5b1016;
+  --sanctum-dark: #38080c;
   --gold: #b8842a;
-  --gold-bright: #e0b75e;
-  --gold-soft: rgba(184, 132, 42, 0.3);
+  --gold-bright: #ecc774;
+  --gold-soft: rgba(184, 132, 42, 0.34);
   --ink: #2b1a12;
   --ink-muted: #6c4b3c;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
-  --radius-card: 22px;
+  --radius-card: 24px;
   --radius-pill: 9999px;
 }
 
@@ -40,8 +40,8 @@ body {
   min-height: 100dvh;
   background-color: var(--bg-ivory);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(224, 183, 94, 0.22) 0%, transparent 52%),
-    radial-gradient(circle at 12% 35%, rgba(200, 90, 23, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 0%, rgba(236, 199, 116, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 12% 40%, rgba(184, 132, 42, 0.08) 0%, transparent 45%),
     radial-gradient(circle at 88% 75%, rgba(139, 30, 36, 0.07) 0%, transparent 48%);
   overflow-x: hidden;
   line-height: 1.75;
@@ -58,7 +58,7 @@ body {
   border-radius: var(--radius-pill);
 }
 
-/* Stylish Gujarati Fonts */
+/* Stylish Gujarati Typography */
 .font-guj-calligraphy {
   font-family: "Shrikhand", "Rasa", serif;
   font-weight: 400;
@@ -77,7 +77,7 @@ body {
 }
 
 /* =========================================================
-   Automatic Ceremonial Opening Curtains (No Button Gate)
+   Automatic Teatro-Style Royal Silk Opening Curtains
    ========================================================= */
 .opening-stage {
   position: fixed;
@@ -99,20 +99,24 @@ body {
   width: 50%;
   height: 100%;
   background:
-    radial-gradient(circle at 50% 42%, #fffcf4 0%, #f7ebd2 62%, #ebd6b0 100%);
-  border-bottom: 2px solid var(--gold);
+    repeating-linear-gradient(
+      90deg,
+      rgba(94, 15, 20, 0.96) 0px,
+      rgba(139, 30, 36, 0.98) 26px,
+      rgba(82, 11, 16, 0.96) 52px
+    );
   will-change: transform;
   position: relative;
 }
 
 .curtain-left {
-  border-right: 1.5px solid var(--gold);
-  box-shadow: inset -24px 0 50px rgba(184, 132, 42, 0.14);
+  border-right: 2px solid var(--gold-bright);
+  box-shadow: inset -24px 0 60px rgba(0, 0, 0, 0.35);
 }
 
 .curtain-right {
-  border-left: 1.5px solid var(--gold);
-  box-shadow: inset 24px 0 50px rgba(184, 132, 42, 0.14);
+  border-left: 2px solid var(--gold-bright);
+  box-shadow: inset 24px 0 60px rgba(0, 0, 0, 0.35);
 }
 
 .curtain-crest {
@@ -127,22 +131,124 @@ body {
   will-change: transform, opacity;
 }
 
-.curtain-baps-logo {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 24px rgba(139, 30, 36, 0.18));
-  margin-bottom: 12px;
+.curtain-kalash-icon {
+  width: 78px;
+  height: 78px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
 }
 
 .curtain-mantra {
   margin: 0;
-  font-size: clamp(1.25rem, 3.8vw, 1.85rem);
+  font-size: clamp(1.3rem, 4vw, 2rem);
   font-weight: 700;
-  color: var(--kumkum);
+  color: #fff6df;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
-/* Ambient Marigold Petals & Gold Sparkles */
+/* =========================================================
+   Floating Top-Right Audio Icon Doodle Button (Icon Only)
+   ========================================================= */
+.audio-fab {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 70;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(255, 250, 241, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--kumkum);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 8px 22px rgba(43, 26, 18, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+.audio-fab:hover {
+  transform: translateY(-1px);
+  background: #fff4df;
+}
+
+.audio-fab:active {
+  transform: scale(0.95);
+}
+
+.audio-fab:focus-visible {
+  outline: 2px solid var(--kumkum);
+  outline-offset: 3px;
+}
+
+.audio-fab svg {
+  width: 22px;
+  height: 22px;
+}
+
+.audio-fab .sound-wave {
+  opacity: 0.25;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.audio-fab .sound-slash {
+  opacity: 1;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.audio-fab.is-playing .sound-wave {
+  opacity: 1;
+  animation: wave-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.audio-fab.is-playing .sound-wave-2 {
+  animation-delay: 260ms;
+}
+
+.audio-fab.is-playing .sound-slash {
+  opacity: 0;
+}
+
+.audio-fab.needs-tap::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  animation: ring-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wave-pulse {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+/* Ambient Floating Petals & Golden Aarti Sparks */
 .petals-layer {
   position: fixed;
   inset: 0;
@@ -167,10 +273,10 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff8dc 0%, #e0b75e 60%, transparent 100%);
+  background: radial-gradient(circle, #fff8dc 0%, #ecc774 65%, transparent 100%);
   opacity: 0;
   will-change: transform, opacity;
-  animation: sparkle-twinkle 3.8s ease-in-out infinite;
+  animation: sparkle-twinkle 3.4s ease-in-out infinite;
 }
 
 @keyframes petal-fall {
@@ -186,7 +292,7 @@ body {
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--drift, 44px), 105dvh, 0) rotate(280deg);
+    transform: translate3d(var(--drift, 42px), 105dvh, 0) rotate(280deg);
   }
 }
 
@@ -196,161 +302,65 @@ body {
     transform: scale(0.5);
   }
   50% {
-    opacity: 0.85;
-    transform: scale(1.25);
+    opacity: 0.9;
+    transform: scale(1.3);
   }
 }
 
-/* Main Container */
+/* Main Invitation Layout */
 .kankotri-main {
   position: relative;
   z-index: 10;
   min-height: 100dvh;
-  padding: 16px 14px 64px;
+  padding: 20px 12px 60px;
 }
 
-/* Floating Top Bar */
-.top-bar {
-  max-width: 920px;
-  margin: 0 auto 18px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 14px 0 10px;
-  background: rgba(255, 250, 241, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--gold-soft);
-  border-radius: var(--radius-pill);
-  box-shadow: 0 8px 24px rgba(43, 26, 18, 0.07);
-}
-
-.top-brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.top-baps-badge {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  border-radius: 50%;
-}
-
-.top-brand {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--kumkum);
-  white-space: nowrap;
-}
-
-.music-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 15px;
-  border: 1px solid var(--gold);
-  border-radius: var(--radius-pill);
-  background: var(--bg-card);
-  color: var(--ink);
-  font-family: "Baloo Bhai 2", sans-serif;
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    transform 150ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out);
-}
-
-.music-pill:hover {
-  background: var(--bg-parchment);
-}
-
-.music-pill:active {
-  transform: scale(0.97);
-}
-
-.music-pill.needs-tap {
-  border-color: var(--kumkum);
-  box-shadow: 0 4px 14px rgba(139, 30, 36, 0.16);
-}
-
-.eq-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 13px;
-}
-
-.eq-bar {
-  width: 2.5px;
-  height: 12px;
-  background: var(--kumkum);
-  border-radius: 2px;
-  transform: scaleY(0.35);
-  transform-origin: bottom;
-}
-
-.music-pill.is-playing .eq-bar {
-  animation: eq-bounce 850ms ease-in-out infinite alternate;
-}
-
-.music-pill.is-playing .eq-bar:nth-child(2) {
-  animation-delay: 210ms;
-}
-
-.music-pill.is-playing .eq-bar:nth-child(3) {
-  animation-delay: 420ms;
-}
-
-@keyframes eq-bounce {
-  from {
-    transform: scaleY(0.35);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-/* Main Ornate Kankotri Sheet */
 .kankotri-sheet {
   position: relative;
-  max-width: 920px;
+  max-width: 900px;
   margin: 0 auto;
   background: var(--bg-card);
   border: 2px solid var(--gold);
-  border-radius: 28px;
+  border-radius: 30px;
   overflow: hidden;
   box-shadow:
-    0 28px 72px rgba(43, 26, 18, 0.11),
-    0 6px 20px rgba(184, 132, 42, 0.12);
+    0 28px 72px rgba(43, 26, 18, 0.12),
+    0 6px 22px rgba(184, 132, 42, 0.14);
 }
 
+/* Corner Ornamental Filigree */
 .kankotri-inner-frame {
   position: relative;
   margin: 10px;
   border: 1px solid var(--gold-soft);
-  border-radius: 20px;
-  padding: 20px 18px 40px;
+  border-radius: 22px;
+  padding: 18px 16px 40px;
   background:
-    radial-gradient(circle at 50% 18%, rgba(255, 248, 226, 0.9) 0%, transparent 55%);
+    radial-gradient(circle at 50% 15%, rgba(255, 248, 224, 0.9) 0%, transparent 55%);
 }
 
 @media (min-width: 720px) {
   .kankotri-inner-frame {
     margin: 14px;
-    padding: 32px 44px 48px;
+    padding: 28px 46px 50px;
   }
 }
 
-/* Top Marigold Toran & Bells */
+.corner-ornament {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  opacity: 0.65;
+}
+.corner-tl { top: 8px; left: 8px; }
+.corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.corner-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+/* Swaying Toran & Bells */
 .toran-wrap {
-  position: relative;
-  max-width: 640px;
+  max-width: 620px;
   margin: 0 auto 4px;
 }
 
@@ -363,134 +373,295 @@ body {
 .bell-swing {
   transform-box: fill-box;
   transform-origin: top center;
-  animation: bell-sway 3.6s ease-in-out infinite alternate;
+  animation: bell-sway 3.5s ease-in-out infinite alternate;
 }
 
 .bell-swing-delay {
-  animation-delay: -1.8s;
+  animation-delay: -1.75s;
 }
 
 @keyframes bell-sway {
   from {
-    transform: rotate(-4deg);
+    transform: rotate(-4.5deg);
   }
   to {
-    transform: rotate(4deg);
+    transform: rotate(4.5deg);
   }
 }
 
 /* =========================================================
-   Pinterest-Style Curved Palace / Mandir Darshan Arch
+   Top Main Heading ("ઓફિસ નવપ્રસ્થાન આમંત્રણ" at Top)
    ========================================================= */
-.darshan-hero {
+.top-header-block {
   text-align: center;
-  padding-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .sacred-salutation {
-  margin: 0 0 6px;
-  font-size: clamp(1.12rem, 2.8vw, 1.32rem);
+  margin: 2px 0 6px;
+  font-size: clamp(1.08rem, 2.8vw, 1.28rem);
   font-weight: 700;
   color: var(--kumkum);
 }
 
+.hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(2.05rem, 6.2vw, 3.25rem);
+  line-height: 1.28;
+  color: var(--kumkum);
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(184, 132, 42, 0.2);
+}
+
 .hero-eyebrow {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 0.78rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
   font-weight: 600;
 }
 
-.palace-arch-card {
+/* =========================================================
+   Authentic Temple Sinhasan (સિંહાસન) for Akshar-Purushottam
+   ========================================================= */
+.sinhasan-stage {
   position: relative;
-  max-width: 520px;
+  max-width: 560px;
   margin: 0 auto 24px;
-  padding: 26px 20px 22px;
+  padding: 20px 14px 0;
   background:
-    radial-gradient(circle at 50% 52%, rgba(255, 236, 179, 0.55) 0%, rgba(250, 243, 228, 0.92) 64%, #f4e6ca 100%);
+    linear-gradient(180deg, #fffdf7 0%, #f5e6c8 100%);
   border: 2px solid var(--gold);
-  border-radius: 260px 260px 28px 28px;
+  border-radius: 280px 280px 24px 24px;
   box-shadow:
-    0 18px 44px rgba(139, 30, 36, 0.08),
-    inset 0 0 0 6px rgba(255, 250, 241, 0.95),
-    inset 0 0 0 7px rgba(184, 132, 42, 0.35);
+    0 22px 52px rgba(91, 16, 22, 0.16),
+    inset 0 0 0 5px #fffaf0,
+    inset 0 0 0 7px rgba(184, 132, 42, 0.42);
   overflow: hidden;
 }
 
-.arch-baps-crest {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  margin: 0 auto 8px;
-  display: block;
-  filter: drop-shadow(0 4px 10px rgba(43, 26, 18, 0.12));
+/* Carved Temple Pillars & Garbhagriha Sanctum */
+.sinhasan-sanctum {
+  position: relative;
+  border-radius: 260px 260px 14px 14px;
+  padding: 30px 16px 12px;
+  background:
+    radial-gradient(circle at 50% 44%, #8d1c23 0%, var(--sanctum-velvet) 48%, var(--sanctum-dark) 100%);
+  border: 1.5px solid var(--gold-bright);
+  overflow: hidden;
+  box-shadow: inset 0 12px 34px rgba(0, 0, 0, 0.42);
 }
 
-.mandala-aura-wrap {
+/* Subtle Temple Marble Side Columns */
+.temple-pillar {
+  position: absolute;
+  top: 48%;
+  bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, #e7d3ad, #fff7e6, #cfa559);
+  border-top: 3px solid var(--gold-bright);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.temple-pillar-left {
+  left: 0;
+  border-right: 1px solid var(--gold);
+}
+
+.temple-pillar-right {
+  right: 0;
+  border-left: 1px solid var(--gold);
+}
+
+/* Top Cusped Arch Crown & Garland inside Sanctum */
+.sanctum-arch-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Rotating Golden Prabhamandal Halo */
+.prabhamandal-wrap {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  margin: 4px auto 8px;
+  margin-top: 12px;
+  z-index: 3;
 }
 
-.mandala-ring {
+.prabhamandal-halo {
   position: absolute;
-  width: 310px;
-  max-width: 82%;
+  top: 50%;
+  left: 50%;
+  width: min(350px, 88%);
   aspect-ratio: 1 / 1;
-  opacity: 0.22;
+  transform: translate(-50%, -54%);
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.38) 0%, rgba(236, 199, 116, 0.14) 45%, transparent 72%);
+  border-radius: 50%;
   pointer-events: none;
-  animation: mandala-rotate 42s linear infinite;
+  animation: halo-breathe 3.8s ease-in-out infinite alternate;
+}
+
+.prabhamandal-svg {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(320px, 82%);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  opacity: 0.42;
+  pointer-events: none;
+  animation: mandala-rotate 44s linear infinite;
+}
+
+@keyframes halo-breathe {
+  from {
+    opacity: 0.72;
+    transform: translate(-50%, -54%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -54%) scale(1.04);
+  }
 }
 
 @keyframes mandala-rotate {
   from {
-    transform: rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
 .ap-murti-img {
   position: relative;
-  z-index: 2;
-  width: min(360px, 88%);
+  z-index: 4;
+  width: min(370px, 90%);
   height: auto;
   display: block;
-  filter: drop-shadow(0 12px 24px rgba(43, 26, 18, 0.15));
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.52));
 }
 
-.arch-caption {
-  margin: 6px 0 0;
-  font-size: 1rem;
+/* Golden Sinhasan Pedestal & Live Glowing Brass Diyas */
+.sinhasan-pedestal {
+  position: relative;
+  z-index: 4;
+  margin: -10px -16px -12px;
+  padding: 14px 20px 14px;
+  background: linear-gradient(180deg, #f3ce78 0%, #c99233 38%, #8f5c14 100%);
+  border-top: 2px solid #fff2c6;
+  box-shadow:
+    0 -6px 20px rgba(0, 0, 0, 0.32),
+    inset 0 2px 4px rgba(255, 255, 255, 0.55);
+}
+
+.pedestal-step {
+  max-width: 420px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #681217, #961e26, #681217);
+  border: 1.5px solid #f7dc92;
+  border-radius: 9999px;
+  padding: 5px 18px;
+  text-align: center;
+}
+
+.pedestal-title {
+  margin: 0;
+  font-size: clamp(0.96rem, 2.5vw, 1.12rem);
   font-weight: 700;
-  color: var(--kumkum);
+  color: #fff6dc;
+  letter-spacing: 0.02em;
 }
 
-/* Guru Parampara Medallions (PSM & MSM) */
+/* Live Flickering Brass Diyas flanking the Sinhasan */
+.sinhasan-diya {
+  position: absolute;
+  bottom: 10px;
+  width: 46px;
+  height: 52px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sinhasan-diya-left {
+  left: 16px;
+}
+
+.sinhasan-diya-right {
+  right: 16px;
+}
+
+.diya-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diya-glow 1.4s ease-in-out infinite alternate;
+}
+
+.diya-flame-outer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flame-dance 1.1s ease-in-out infinite alternate;
+}
+
+.diya-flame-core {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flame-dance 0.85s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes diya-glow {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.92;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes flame-dance {
+  0% {
+    transform: scaleY(0.94) rotate(-2deg);
+  }
+  50% {
+    transform: scaleY(1.06) rotate(1.5deg);
+  }
+  100% {
+    transform: scaleY(0.98) rotate(2.5deg);
+  }
+}
+
+/* =========================================================
+   Guru Parampara Medallions (ALWAYS Side-by-Side on Mobile)
+   ========================================================= */
 .guru-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 158px));
-  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 430px;
+  margin: 0 auto 22px;
   align-items: start;
-  gap: clamp(14px, 4vw, 44px);
-  margin: 4px auto 24px;
 }
 
 .guru-medallion {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 
 .guru-avatar-ring {
-  position: relative;
-  width: clamp(98px, 24vw, 126px);
-  height: clamp(98px, 24vw, 126px);
+  width: clamp(92px, 24vw, 124px);
+  height: clamp(92px, 24vw, 124px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -501,55 +672,27 @@ body {
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 8px 18px rgba(139, 30, 36, 0.14));
+  filter: drop-shadow(0 8px 18px rgba(139, 30, 36, 0.16));
 }
 
 .guru-name {
-  margin: 10px 0 0;
-  font-size: 0.92rem;
+  margin: 8px 0 0;
+  font-size: clamp(0.8rem, 2.6vw, 0.94rem);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--ink);
 }
 
-/* Stylish Calligraphy Title */
-.hero-title {
-  margin: 6px 0 12px;
-  font-size: clamp(2.15rem, 6vw, 3.35rem);
-  line-height: 1.3;
-  color: var(--kumkum);
-  text-wrap: balance;
-  text-shadow: 0 2px 12px rgba(184, 132, 42, 0.16);
-}
-
-.diya-emblem {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin: 6px auto 18px;
-}
-
-.diya-flame {
-  transform-origin: center bottom;
-  animation: flame-pulse 2s ease-in-out infinite alternate;
-}
-
-@keyframes flame-pulse {
-  from {
-    opacity: 0.86;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.08);
-  }
+/* Sacred Blessing Paragraph */
+.blessing-box {
+  text-align: center;
+  margin-bottom: 10px;
 }
 
 .hero-lead {
-  max-width: 60ch;
-  margin: 0 auto 26px;
-  font-size: clamp(1.08rem, 2.5vw, 1.24rem);
+  max-width: 58ch;
+  margin: 0 auto;
+  font-size: clamp(1.06rem, 2.6vw, 1.24rem);
   font-weight: 500;
   color: var(--ink);
   line-height: 1.85;
@@ -560,63 +703,25 @@ body {
   font-weight: 700;
 }
 
-/* Countdown Strip with Curved Pill Corners */
-.countdown-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 540px;
-  margin: 0 auto;
-  background: linear-gradient(180deg, #fffdf7 0%, var(--bg-ivory) 100%);
-  border: 1.5px solid var(--gold-soft);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(43, 26, 18, 0.05);
-}
-
-.countdown-cell {
-  padding: 14px 6px;
-  text-align: center;
-  border-right: 1px solid var(--gold-soft);
-}
-
-.countdown-cell:last-child {
-  border-right: none;
-}
-
-.countdown-num {
-  display: block;
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(1.45rem, 3.8vw, 2rem);
-  font-weight: 700;
-  color: var(--kumkum);
-  line-height: 1.15;
-}
-
-.countdown-label {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
 /* Curved Ornamental Divider */
 .curved-divider {
-  width: min(320px, 85%);
+  width: min(320px, 86%);
   height: 28px;
-  margin: 26px auto 22px;
+  margin: 24px auto 20px;
   display: block;
 }
 
-/* Asymmetric Details Section */
+/* =========================================================
+   Details Section (Luxury Cartouche Panels)
+   ========================================================= */
 .details-section {
-  padding: 8px 0 12px;
+  padding: 4px 0 10px;
 }
 
 .section-heading {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   text-align: center;
-  font-size: clamp(1.6rem, 3.8vw, 2.15rem);
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
   color: var(--kumkum);
   text-wrap: balance;
 }
@@ -639,26 +744,26 @@ body {
   background: linear-gradient(165deg, #fffdf8 0%, var(--bg-ivory) 100%);
   border: 1.5px solid var(--gold-soft);
   border-radius: 26px;
-  padding: 26px 24px;
+  padding: 26px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  box-shadow: 0 10px 28px rgba(43, 26, 18, 0.05);
+  box-shadow: 0 12px 30px rgba(43, 26, 18, 0.06);
 }
 
 .detail-panel::after {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px dashed rgba(184, 132, 42, 0.28);
+  border: 1px dashed rgba(184, 132, 42, 0.3);
   border-radius: 20px;
   pointer-events: none;
 }
 
 .detail-tag {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: var(--radius-pill);
   background: rgba(184, 132, 42, 0.14);
   font-size: 0.84rem;
@@ -669,7 +774,7 @@ body {
 
 .detail-main {
   margin: 0 0 6px;
-  font-size: clamp(1.32rem, 2.8vw, 1.55rem);
+  font-size: clamp(1.3rem, 2.8vw, 1.55rem);
   font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
@@ -737,15 +842,14 @@ body {
 }
 
 .btn-primary:focus-visible,
-.btn-secondary:focus-visible,
-.music-pill:focus-visible {
+.btn-secondary:focus-visible {
   outline: 2px solid var(--kumkum);
   outline-offset: 3px;
 }
 
 /* Closing Section */
 .closing-section {
-  padding-top: 8px;
+  padding-top: 6px;
   text-align: center;
 }
 
@@ -767,7 +871,7 @@ body {
 
 .closing-sub {
   margin: 4px 0 0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -800,10 +904,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .petal,
   .sparkle,
-  .diya-flame,
   .bell-swing,
-  .mandala-ring,
-  .music-pill.is-playing .eq-bar {
+  .prabhamandal-halo,
+  .prabhamandal-svg,
+  .diya-aura,
+  .diya-flame-outer,
+  .diya-flame-core,
+  .audio-fab.is-playing .sound-wave,
+  .audio-fab.needs-tap::after {
     animation: none;
   }
   .opening-stage {
