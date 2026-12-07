@@ -4,9 +4,10 @@
   const FULL_ADDRESS =
     "ઓફિસ નં. ૩૧૧, વિક્ટોરિયા અક્ષર (અક્ષરવાડીની સામે), વાઘાવાડી રોડ, ભાવનગર, ગુજરાત";
 
-  const cover = document.getElementById("kankotri-cover");
-  const openBtn = document.getElementById("open-invite-btn");
-  const main = document.getElementById("kankotri-main");
+  const openingStage = document.getElementById("opening-stage");
+  const curtainLeft = document.getElementById("curtain-left");
+  const curtainRight = document.getElementById("curtain-right");
+  const curtainCrest = document.getElementById("curtain-crest");
   const musicToggle = document.getElementById("music-toggle");
   const musicLabel = document.getElementById("music-label");
   const petalsLayer = document.getElementById("petals-layer");
@@ -34,48 +35,170 @@
     }, 2600);
   }
 
-  function updateMusicUI(playing) {
+  function updateMusicUI(playing, needsTap = false) {
     musicToggle.classList.toggle("is-playing", playing);
+    musicToggle.classList.toggle("needs-tap", needsTap && !playing);
     musicToggle.setAttribute("aria-pressed", String(playing));
-    musicLabel.textContent = playing ? "સંગીત ચાલુ" : "સંગીત બંધ";
+    musicLabel.textContent = playing ? "સંગીત ચાલુ" : "સંગીત ચાલુ કરો";
   }
 
-  function spawnPetals() {
+  function spawnAmbientElements() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (petalsLayer.childElementCount > 0) return;
 
-    const colors = ["#e89c31", "#f3b95f", "#c95b42", "#d4a853"];
-    for (let i = 0; i < 14; i += 1) {
+    const colors = ["#e89c31", "#f3b95f", "#c95b42", "#e0b75e"];
+    for (let i = 0; i < 16; i += 1) {
       const petal = document.createElement("span");
       petal.className = "petal";
-      petal.style.left = `${(i * 7.2 + (i % 3) * 2.5) % 98}%`;
+      petal.style.left = `${(i * 6.4 + (i % 3) * 2.1) % 98}%`;
       petal.style.backgroundColor = colors[i % colors.length];
-      petal.style.animationDuration = `${11 + (i % 5) * 2.4}s`;
-      petal.style.animationDelay = `${(i % 7) * 1.1}s`;
+      petal.style.animationDuration = `${10 + (i % 5) * 2.3}s`;
+      petal.style.animationDelay = `${(i % 7) * 0.85}s`;
       petal.style.setProperty("--drift", `${(i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 14)}px`);
       petalsLayer.appendChild(petal);
     }
-  }
 
-  async function openInvitation() {
-    cover.classList.add("is-opened");
-    cover.setAttribute("aria-hidden", "true");
-    main.classList.add("is-visible");
-    spawnPetals();
-
-    try {
-      await window.devotionalMusic.start(true);
-      updateMusicUI(true);
-    } catch (_) {
-      updateMusicUI(false);
+    for (let j = 0; j < 10; j += 1) {
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.style.left = `${(j * 9.7 + 4) % 95}%`;
+      sparkle.style.top = `${(j * 11.3 + 8) % 88}%`;
+      sparkle.style.animationDelay = `${(j % 5) * 0.7}s`;
+      petalsLayer.appendChild(sparkle);
     }
   }
 
-  openBtn.addEventListener("click", openInvitation);
+  async function tryAutoStartMusic() {
+    try {
+      await window.devotionalMusic.start(true);
+      if (window.devotionalMusic.ctx && window.devotionalMusic.ctx.state === "running") {
+        updateMusicUI(true, false);
+        return;
+      }
+    } catch (_) {
+      // Browser autoplay policy blocked before gesture
+    }
 
-  musicToggle.addEventListener("click", () => {
+    updateMusicUI(false, true);
+
+    const startOnFirstTouch = async () => {
+      if (window.devotionalMusic.isPlaying) return;
+      try {
+        await window.devotionalMusic.start(true);
+        updateMusicUI(true, false);
+      } catch (_) {
+        updateMusicUI(false, true);
+      }
+    };
+
+    window.addEventListener("pointerdown", startOnFirstTouch, { once: true });
+    window.addEventListener("keydown", startOnFirstTouch, { once: true });
+  }
+
+  function runOpeningSequence() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !window.gsap) {
+      openingStage.classList.add("is-done");
+      spawnAmbientElements();
+      return;
+    }
+
+    if (window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    const tl = window.gsap.timeline({
+      onComplete: () => {
+        openingStage.classList.add("is-done");
+        spawnAmbientElements();
+      }
+    });
+
+    tl.from(curtainCrest, {
+      scale: 0.9,
+      autoAlpha: 0,
+      duration: 0.45,
+      ease: "power2.out"
+    })
+      .to(
+        curtainCrest,
+        {
+          y: -18,
+          autoAlpha: 0,
+          duration: 0.4,
+          ease: "power2.in"
+        },
+        "+=0.35"
+      )
+      .to(
+        curtainLeft,
+        {
+          xPercent: -105,
+          duration: 0.9,
+          ease: "power3.inOut"
+        },
+        "<0.12"
+      )
+      .to(
+        curtainRight,
+        {
+          xPercent: 105,
+          duration: 0.9,
+          ease: "power3.inOut"
+        },
+        "<"
+      )
+      .from(
+        ".reveal-arch",
+        {
+          y: 26,
+          scale: 0.95,
+          autoAlpha: 0,
+          duration: 0.7,
+          ease: "power3.out"
+        },
+        "-=0.45"
+      )
+      .from(
+        ".reveal-gurus .guru-medallion",
+        {
+          y: 20,
+          scale: 0.94,
+          autoAlpha: 0,
+          stagger: 0.14,
+          duration: 0.6,
+          ease: "power3.out"
+        },
+        "-=0.35"
+      )
+      .from(
+        ".reveal-hero",
+        {
+          y: 18,
+          autoAlpha: 0,
+          stagger: 0.08,
+          duration: 0.55,
+          ease: "power2.out"
+        },
+        "-=0.3"
+      )
+      .from(
+        ".reveal-scroll",
+        {
+          y: 20,
+          autoAlpha: 0,
+          stagger: 0.1,
+          duration: 0.55,
+          ease: "power2.out"
+        },
+        "-=0.25"
+      );
+  }
+
+  musicToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
     const playing = window.devotionalMusic.toggle();
-    updateMusicUI(playing);
+    updateMusicUI(playing, false);
   });
 
   function updateCountdown() {
@@ -84,15 +207,7 @@
     const now = Date.now();
     const diff = target - now;
 
-    if (now >= target && now <= end) {
-      cdDays.textContent = "૦૦";
-      cdHours.textContent = "૦૦";
-      cdMins.textContent = "૦૦";
-      cdSecs.textContent = "૦૦";
-      return;
-    }
-
-    if (diff <= 0) {
+    if ((now >= target && now <= end) || diff <= 0) {
       cdDays.textContent = "૦૦";
       cdHours.textContent = "૦૦";
       cdMins.textContent = "૦૦";
@@ -115,38 +230,6 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // Calendar .ics generator
-  const saveCalBtn = document.getElementById("save-calendar-btn");
-  saveCalBtn.addEventListener("click", () => {
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Navprasthan Kankotri//GU",
-      "BEGIN:VEVENT",
-      "UID:navprasthan-20261214@bhavnagar",
-      "DTSTAMP:20261207T140000Z",
-      "DTSTART:20261214T043000Z",
-      "DTEND:20261214T083000Z",
-      "SUMMARY:જય સ્વામિનારાયણ • ઓફિસ નવપ્રસ્થાન",
-      "LOCATION:Office No. 311, Victoria Akshar (Opp. Aksharwadi), Waghawadi Road, Bhavnagar",
-      "DESCRIPTION:ભગવાન શ્રી સ્વામિનારાયણની કૃપાથી અમારી નવી ઓફિસના નવપ્રસ્થાન પ્રસંગે પધારવા ભાવભર્યું આમંત્રણ.",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "navprasthan-invitation-14-dec.ics";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast("કેલેન્ડર ફાઇલ ડાઉનલોડ થઈ ગઈ");
-  });
-
-  // Copy Address
   const copyAddrBtn = document.getElementById("copy-address-btn");
   copyAddrBtn.addEventListener("click", async () => {
     try {
@@ -157,31 +240,6 @@
     }
   });
 
-  // Share Invitation
-  const shareBtn = document.getElementById("share-invite-btn");
-  shareBtn.addEventListener("click", async () => {
-    const shareUrl = window.location.href;
-    const shareText =
-      "🙏 જય સ્વામિનારાયણ 🙏\nઅમારા નવા કાર્યસ્થળ (ઓફિસ) ના નવપ્રસ્થાન પ્રસંગે આપશ્રીને પધારવા ભાવભર્યું આમંત્રણ છે.\n📅 ૧૪ ડિસેમ્બર, ૨૦૨૬ • સવારે ૧૦:૦૦ થી ૨:૦૦\n📍 ઓફિસ નં. ૩૧૧, વિક્ટોરિયા અક્ષર, વાઘાવાડી રોડ, ભાવનગર.";
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "શુભ નવપ્રસ્થાન આમંત્રણ",
-          text: shareText,
-          url: shareUrl
-        });
-        return;
-      } catch (_) {
-        // Fallback to clipboard
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(`${shareText}\n\n${shareUrl}`);
-      showToast("આમંત્રણ અને લિંક કોપી થઈ ગઈ");
-    } catch (_) {
-      showToast("લિંક કોપી કરો: " + shareUrl);
-    }
-  });
+  runOpeningSequence();
+  tryAutoStartMusic();
 })();
