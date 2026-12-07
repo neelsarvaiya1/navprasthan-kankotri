@@ -95,20 +95,21 @@
     });
 
     tl.from(curtainCrest, {
-      scale: 0.9,
+      scale: 0.88,
       autoAlpha: 0,
-      duration: 0.45,
+      duration: 0.55,
       ease: "power2.out"
     })
       .to(
         curtainCrest,
         {
           y: -18,
+          scale: 1.04,
           autoAlpha: 0,
-          duration: 0.38,
+          duration: 0.42,
           ease: "power2.in"
         },
-        "+=0.3"
+        "+=0.95"
       )
       .to(
         curtainLeft,

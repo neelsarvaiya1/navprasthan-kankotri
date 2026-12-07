@@ -101,9 +101,9 @@ body {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(94, 15, 20, 0.96) 0px,
-      rgba(139, 30, 36, 0.98) 26px,
-      rgba(82, 11, 16, 0.96) 52px
+      #5e0f14 0px,
+      #8b1e24 26px,
+      #520b10 52px
     );
   will-change: transform;
   position: relative;
@@ -127,23 +127,119 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px;
+  padding: 20px;
   will-change: transform, opacity;
 }
 
-.curtain-kalash-icon {
-  width: 78px;
-  height: 78px;
+.curtain-kalash-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(310px, 84vw, 520px);
+  height: clamp(310px, 64dvh, 520px);
   margin-bottom: 10px;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+.kalash-aura-glow {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 148, 0.52) 0%, rgba(236, 199, 116, 0.2) 45%, transparent 72%);
+  animation: kalash-aura 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.kalash-rays {
+  position: absolute;
+  width: 96%;
+  height: 96%;
+  opacity: 0.34;
+  animation: kalash-rays-spin 36s linear infinite;
+  pointer-events: none;
+}
+
+.curtain-kalash-icon {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.48));
+}
+
+.kalash-leaf-left {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: leaf-sway-l 3.2s ease-in-out infinite alternate;
+}
+
+.kalash-leaf-right {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: leaf-sway-r 3.2s ease-in-out infinite alternate;
+}
+
+.kalash-tassel {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: tassel-sway 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes kalash-aura {
+  from {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes kalash-rays-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes leaf-sway-l {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes leaf-sway-r {
+  from {
+    transform: rotate(1.5deg);
+  }
+  to {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes tassel-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
 }
 
 .curtain-mantra {
+  position: relative;
+  z-index: 3;
   margin: 0;
-  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-size: clamp(1.55rem, 5vw, 2.35rem);
   font-weight: 700;
   color: #fff6df;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
 }
 
 /* =========================================================
@@ -901,8 +997,12 @@ body {
   .petal,
   .sparkle,
   .bell-swing,
+  .kalash-aura-glow,
+  .kalash-rays,
+  .kalash-leaf-left,
+  .kalash-leaf-right,
+  .kalash-tassel,
   .prabhamandal-halo,
-  .prabhamandal-svg,
   .diya-aura,
   .diya-flame-outer,
   .diya-flame-core,
